@@ -5,370 +5,485 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     android:fitsSystemWindows="true"
     tools:context="jp.gr.java_conf.s_takahashi.gacha.MainActivity">
 
     <ScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_above="@+id/adView"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
 
-            <LinearLayout
-                android:id="@+id/LinearLayout1"
+            <!-- Input Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp"
+                android:layout_marginBottom="10dp">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/textRate"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginRight="10dp"
-                        android:gravity="right"
-                        android:layout_gravity="center"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:text="提供割合(%)"
-                        android:textStyle="bold" >
-
-                        <requestFocus />
-                    </TextView>
-
-                    <EditText
-                        android:id="@+id/editRate"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginRight="40dp"
-                        android:layout_weight="2"
-                        android:ems="10"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:text="1"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/textSpecialRate"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginRight="10dp"
-                        android:gravity="right"
-                        android:layout_gravity="center"
-                        android:text="特定枠(%)"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <EditText
-                        android:id="@+id/editSpecialRate"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginRight="40dp"
-                        android:layout_weight="2"
-                        android:ems="10"
-                        android:gravity="center"
-                        android:inputType="numberDecimal" />
-                </LinearLayout>
-
-                <LinearLayout
+                    android:id="@+id/LinearLayout1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="5dp"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <TextView
-                        android:id="@+id/textRensu"
-                        android:layout_width="0dp"
+                    <!-- Rate Input -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginRight="10dp"
-                        android:gravity="right"
-                        android:layout_gravity="center"
-                        android:text="連数"
-                        android:textStyle="bold"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
 
-                    <RadioGroup
-                        android:id="@+id/radioRensu"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginRight="40dp"
-                        android:layout_weight="2"
-                        android:orientation="horizontal">
-
-                        <RadioButton
-                            android:id="@+id/radioRensu1"
-                            android:layout_width="wrap_content"
+                        <TextView
+                            android:id="@+id/textRate"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginLeft="20dp"
-                            android:checked="false"
-                            android:text="1回" />
+                            android:layout_weight="1"
+                            android:gravity="start"
+                            android:focusable="true"
+                            android:focusableInTouchMode="true"
+                            android:text="提供割合(%)"
+                            android:textSize="15sp"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textStyle="bold">
+                            <requestFocus />
+                        </TextView>
 
-                        <RadioButton
-                            android:id="@+id/radioReusu10"
-                            android:layout_width="wrap_content"
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginLeft="20dp"
-                            android:checked="true"
-                            android:text="10連" />
-                    </RadioGroup>
+                            android:layout_weight="1.5"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                            app:boxCornerRadiusBottomEnd="8dp"
+                            app:boxCornerRadiusBottomStart="8dp"
+                            app:boxCornerRadiusTopEnd="8dp"
+                            app:boxCornerRadiusTopStart="8dp">
 
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editRate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:inputType="numberDecimal"
+                                android:textSize="16sp"
+                                android:text="1"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- Special Rate Input -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/textSpecialRate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start"
+                            android:text="特定枠(%)"
+                            android:textSize="15sp"
+                            android:textColor="@color/colorTextPrimary" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.5"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                            app:boxCornerRadiusBottomEnd="8dp"
+                            app:boxCornerRadiusBottomStart="8dp"
+                            app:boxCornerRadiusTopEnd="8dp"
+                            app:boxCornerRadiusTopStart="8dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editSpecialRate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:inputType="numberDecimal"
+                                android:textSize="16sp"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorTableBorder"
+                        android:layout_marginVertical="4dp"/>
+
+                    <!-- Rensu Selection -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginVertical="8dp">
+
+                        <TextView
+                            android:id="@+id/textRensu"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start"
+                            android:text="連数"
+                            android:textSize="15sp"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textStyle="bold" />
+
+                        <RadioGroup
+                            android:id="@+id/radioRensu"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.5"
+                            android:orientation="horizontal"
+                            android:gravity="center">
+
+                            <com.google.android.material.radiobutton.MaterialRadioButton
+                                android:id="@+id/radioRensu1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="20dp"
+                                android:checked="false"
+                                android:text="1回"
+                                android:textSize="15sp" />
+
+                            <com.google.android.material.radiobutton.MaterialRadioButton
+                                android:id="@+id/radioReusu10"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="true"
+                                android:text="10連"
+                                android:textSize="15sp" />
+                        </RadioGroup>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorTableBorder"
+                        android:layout_marginVertical="4dp"/>
+
+                    <!-- Kaisu Input -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="6dp">
+
+                        <TextView
+                            android:id="@+id/textKaisu"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start"
+                            android:text="試行回数"
+                            android:textSize="15sp"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.5"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                            app:boxCornerRadiusBottomEnd="8dp"
+                            app:boxCornerRadiusBottomStart="8dp"
+                            app:boxCornerRadiusTopEnd="8dp"
+                            app:boxCornerRadiusTopStart="8dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editKaisu"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:inputType="number"
+                                android:textSize="16sp"
+                                android:text="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Result Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp"
+                android:layout_marginBottom="10dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
-                        android:id="@+id/textKaisu"
-                        android:layout_width="0dp"
+                        android:id="@+id/lblResult"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginRight="10dp"
-                        android:gravity="right"
-                        android:layout_gravity="center"
-                        android:text="試行回数"
+                        android:textSize="16sp"
+                        android:textColor="@color/colorPrimary"
                         android:textStyle="bold"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        android:lineSpacingExtra="2dp"/>
 
-                    <EditText
-                        android:id="@+id/editKaisu"
-                        android:layout_width="0dp"
+                    <!-- Section Header -->
+                    <TextView
+                        android:id="@+id/lblKaisubetu"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginRight="40dp"
-                        android:layout_weight="2"
-                        android:ems="10"
-                        android:gravity="center"
-                        android:inputType="number"
-                        android:text="1" />
+                        android:visibility="invisible"
+                        android:text="当選数別確率"
+                        android:textSize="13sp"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textStyle="bold"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Table Header -->
+                    <LinearLayout
+                        android:id="@+id/tosenHead"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="invisible"
+                        android:orientation="horizontal"
+                        android:background="@color/colorTableHeader"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="当選数"
+                            android:textAlignment="center"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorOnPrimaryContainer" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:text="N個当選確率"
+                            android:textAlignment="center"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorOnPrimaryContainer" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:text="N個以上当選確率"
+                            android:textAlignment="center"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorOnPrimaryContainer" />
+                    </LinearLayout>
+
+                    <!-- Table Row 1 -->
+                    <LinearLayout
+                        android:id="@+id/tosen1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="invisible"
+                        android:orientation="horizontal"
+                        android:background="@color/colorSurface"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:id="@+id/textTosenN1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="1"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorTextPrimary" />
+                        <TextView
+                            android:id="@+id/textTosenNRate1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorTextPrimary" />
+                        <TextView
+                            android:id="@+id/textTosenNOverRate1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorTableBorder"/>
+
+                    <!-- Table Row 2 -->
+                    <LinearLayout
+                        android:id="@+id/tosen2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="invisible"
+                        android:orientation="horizontal"
+                        android:background="@color/colorTableRowAlt"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:id="@+id/textTosenN2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorTextPrimary" />
+                        <TextView
+                            android:id="@+id/textTosenNRate2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorTextPrimary" />
+                        <TextView
+                            android:id="@+id/textTosenNOverRate2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorTableBorder"/>
+
+                    <!-- Table Row 3 -->
+                    <LinearLayout
+                        android:id="@+id/tosen3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="invisible"
+                        android:orientation="horizontal"
+                        android:background="@color/colorSurface"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:id="@+id/textTosenN3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="3"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorTextPrimary" />
+                        <TextView
+                            android:id="@+id/textTosenNRate3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorTextPrimary" />
+                        <TextView
+                            android:id="@+id/textTosenNOverRate3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:textAlignment="center"
+                            android:textSize="14sp"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:id="@+id/lblResult"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/LinearLayout1"
-                android:textStyle="bold"
-                android:layout_marginTop="10dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"/>
-
-            <TextView
-                android:id="@+id/lblKaisubetu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="invisible"
-                android:text="当選数別確率"
-                android:textStyle="bold"
-                android:layout_below="@+id/lblResult"
-                android:layout_marginBottom="5dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginTop="10dp" />
-
-            <LinearLayout
-                android:id="@+id/tosenHead"
+            <!-- Reference Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_below="@+id/lblKaisubetu"
-                android:visibility="invisible"
-                android:orientation="horizontal">
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
 
-                <TextView
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/border"
-                    android:text="当選数"
-                    android:textAlignment="center" />
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:text="N個当選確率"
-                    android:textAlignment="center" />
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:text="N個以上当選確率"
-                    android:textAlignment="center" />
-            </LinearLayout>
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-            <LinearLayout
-                android:id="@+id/tosen1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_below="@+id/tosenHead"
-                android:visibility="invisible"
-                android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/lblSanko"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="参考"
+                        android:textSize="13sp"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textStyle="bold"
+                        android:visibility="invisible"
+                        android:layout_marginBottom="8dp" />
 
-                <TextView
-                    android:id="@+id/textTosenN1"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/border"
-                    android:text="1"
-                    android:textAlignment="center" />
-                <TextView
-                    android:id="@+id/textTosenNRate1"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:textAlignment="center"
-                    android:layout_marginLeft="0dp" />
-                <TextView
-                    android:id="@+id/textTosenNOverRate1"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:textAlignment="center" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/textSanko50"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/colorTextPrimary"
+                        android:lineSpacingExtra="2dp"
+                        android:paddingStart="4dp"/>
 
-            <LinearLayout
-                android:id="@+id/tosen2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_below="@+id/tosen1"
-                android:visibility="invisible"
-                android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/textSanko90"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/colorTextPrimary"
+                        android:lineSpacingExtra="2dp"
+                        android:paddingStart="4dp"
+                        android:layout_marginTop="4dp"/>
 
-                <TextView
-                    android:id="@+id/textTosenN2"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/border"
-                    android:text="2"
-                    android:textAlignment="center" />
-                <TextView
-                    android:id="@+id/textTosenNRate2"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:textAlignment="center"
-                    android:layout_marginLeft="0dp" />
-                <TextView
-                    android:id="@+id/textTosenNOverRate2"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:textAlignment="center" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/textSanko99"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/colorTextPrimary"
+                        android:lineSpacingExtra="2dp"
+                        android:paddingStart="4dp"
+                        android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            <LinearLayout
-                android:id="@+id/tosen3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_below="@+id/tosen2"
-                android:visibility="invisible"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textTosenN3"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/border"
-                    android:text="3"
-                    android:textAlignment="center" />
-                <TextView
-                    android:id="@+id/textTosenNRate3"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:textAlignment="center"
-                    android:layout_marginLeft="0dp" />
-                <TextView
-                    android:id="@+id/textTosenNOverRate3"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:background="@drawable/border"
-                    android:textAlignment="center" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/lblSanko"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="参考"
-                android:textStyle="bold"
-                android:visibility="invisible"
-                android:layout_below="@+id/tosen3"
-                android:layout_marginBottom="2dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginTop="10dp" />
-
-            <TextView
-                android:id="@+id/textSanko50"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/lblSanko"
-                android:textSize="12dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="10dp" />
-
-            <TextView
-                android:id="@+id/textSanko90"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/textSanko50"
-                android:textSize="12dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="10dp" />
-
-            <TextView
-                android:id="@+id/textSanko99"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/textSanko90"
-                android:textSize="12dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="10dp" />
-
-        </RelativeLayout>
+        </LinearLayout>
     </ScrollView>
 
     <com.google.android.gms.ads.AdView

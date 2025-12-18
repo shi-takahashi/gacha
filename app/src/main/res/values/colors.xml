@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#008577</color>
-    <color name="colorPrimaryDark">#00574B</color>
-    <color name="colorAccent">#D81B60</color>
+    <!-- Primary colors - Modern blue -->
+    <color name="colorPrimary">#5C6BC0</color>
+    <color name="colorPrimaryDark">#3949AB</color>
+    <color name="colorPrimaryContainer">#E8EAF6</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnPrimaryContainer">#1A237E</color>
+
+    <!-- Secondary colors - Teal accent -->
+    <color name="colorSecondary">#26A69A</color>
+    <color name="colorSecondaryContainer">#B2DFDB</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorAccent">#26A69A</color>
+
+    <!-- Surface colors -->
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSurfaceVariant">#F5F5F5</color>
+    <color name="colorOnSurface">#212121</color>
+    <color name="colorOnSurfaceVariant">#757575</color>
+
+    <!-- Background -->
+    <color name="colorBackground">#FAFAFA</color>
+
+    <!-- Table colors -->
+    <color name="colorTableHeader">#E8EAF6</color>
+    <color name="colorTableBorder">#E0E0E0</color>
+    <color name="colorTableRowAlt">#F5F5F5</color>
+
+    <!-- Text colors -->
+    <color name="colorTextPrimary">#212121</color>
+    <color name="colorTextSecondary">#757575</color>
+    <color name="colorTextHint">#9E9E9E</color>
 </resources>
