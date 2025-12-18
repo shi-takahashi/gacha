@@ -6,6 +6,15 @@ android {
     namespace 'jp.gr.java_conf.s_takahashi.gacha'
     compileSdk 35
 
+    signingConfigs {
+        release {
+            storeFile file('../release.jks')
+            storePassword 'gs1234'
+            keyAlias 'key0'
+            keyPassword 'gs1234'
+        }
+    }
+
     defaultConfig {
         applicationId "jp.gr.java_conf.s_takahashi.gacha"
         minSdk 21
@@ -18,6 +27,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
